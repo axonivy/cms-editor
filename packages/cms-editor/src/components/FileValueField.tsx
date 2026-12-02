@@ -77,7 +77,7 @@ export const FileValueField = ({ updateValue, deleteValue, setFileExtension, all
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
-                  icon={IvyIcons.Download}
+                  icon={IvyIcons.Eye}
                   aria-label={t('value.openFile')}
                   onClick={() => openFile({ url: url ?? '', co: contentObject.uri })}
                 />
