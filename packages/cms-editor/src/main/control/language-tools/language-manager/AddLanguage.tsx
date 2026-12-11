@@ -1,8 +1,8 @@
 import {
   BasicDialogHeader,
+  BrowserDialogContent,
   Button,
   Dialog,
-  DialogContent,
   DialogTrigger,
   Tooltip,
   TooltipContent,
@@ -40,13 +40,13 @@ export const AddLanguage = ({ languages, addLanguage }: AddLanguageProps) => {
           <TooltipContent>{shortcut.label}</TooltipContent>
         </Tooltip>
       </TooltipProvider>
-      <DialogContent style={{ height: '80vh' }}>
+      <BrowserDialogContent>
         <BasicDialogHeader
           title={t('dialog.languageManager.languageBrowser.title')}
           description={t('dialog.languageManager.languageBrowser.description')}
         />
         <LanguageBrowser languages={languages} addLanguage={addLanguage} closeDialog={() => onOpenChange(false)} />
-      </DialogContent>
+      </BrowserDialogContent>
     </Dialog>
   );
 };
