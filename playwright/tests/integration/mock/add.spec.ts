@@ -159,7 +159,7 @@ test('show fields for values of default languages', async ({ page }) => {
   await expect(editor.main.control.add.value('Deutsch').locator).toBeVisible();
 });
 
-test('keyboard support', async ({ browserName }) => {
+test('keyboard support', async () => {
   const add = editor.main.control.add;
   const keyboard = editor.page.keyboard;
 
@@ -176,7 +176,7 @@ test('keyboard support', async ({ browserName }) => {
   await keyboard.press('Tab');
   await keyboard.press('Tab');
   await keyboard.press('Tab');
-  await keyboard.press(browserName === 'webkit' ? 'Meta+Enter' : 'Control+Enter');
+  await keyboard.press(process.platform === 'darwin' ? 'Meta+Enter' : 'Control+Enter');
   await expect(add.name.locator).toHaveValue('');
   await add.name.locator.fill('TestContentObject');
   await keyboard.press('Enter');
