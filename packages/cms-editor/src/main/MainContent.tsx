@@ -192,7 +192,13 @@ export const MainContent = () => {
                     row={row}
                     style={{ transform: `translateY(${virtualRow.start}px)` }}
                     vindex={virtualRow.index}
-                    onClick={event => handleMultiSelectOnRow(row, event)}
+                    onClick={event => {
+                      // SelectRow already toggles the clicked row before this handler.
+                      // The hook would toggle it back off for ctrl/meta clicks.
+                      if (!event.ctrlKey && !event.metaKey) {
+                        handleMultiSelectOnRow(row, event);
+                      }
+                    }}
                     className='absolute flex h-8 w-full items-center'
                   >
                     {row.getVisibleCells().map(cell => (

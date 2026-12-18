@@ -15,7 +15,7 @@ export class Combobox {
     } else {
       this.locator = this.parent.getByRole('combobox').first();
     }
-    this.options = this.parent.getByRole('option');
+    this.options = this.parent.page().getByRole('option');
     this.toggleMenu = this.parent.getByRole('button', { name: 'toggle menu' });
   }
 

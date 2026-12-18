@@ -55,7 +55,7 @@ export const LanguageManagerSaveConfirmation = ({ localesToDelete, save }: Langu
       >
         {t('common.label.save')}
       </Button>
-      <Dialog open={open} onOpenChange={onOpenChange}>
+      <Dialog open={open} modal={false} onOpenChange={onOpenChange}>
         <DialogContent finalFocus={saveButtonRef}>
           <LanguageManagerSaveConfirmationContent
             localesToDelete={localesToDelete}

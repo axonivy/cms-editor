@@ -25,7 +25,7 @@ export class Collapsible {
 
   async expectToHaveMessages(...messages: Array<{ variant: string; message: string }>) {
     await this.state.hover();
-    const tooltip = this.page.getByRole('tooltip');
+    const tooltip = this.page.locator('.ui-tooltip-content');
     for (let i = 0; i < messages.length; i++) {
       const paragraph = tooltip.locator('p').nth(i);
       await expect(paragraph).toHaveAttribute('data-state', messages[i]!.variant);
