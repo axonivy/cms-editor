@@ -75,7 +75,7 @@ export const AddContentObject = ({ selectRow, children }: AddContentObjectProps)
           <TooltipContent>{shortcut.label}</TooltipContent>
         </Tooltip>
       </TooltipProvider>
-      <DialogContent onCloseAutoFocus={e => e.preventDefault()}>
+      <DialogContent finalFocus={false}>
         <AddContentObjectContent selectRow={selectRow} closeDialog={() => onOpenChange(false)} mutate={mutate} />
       </DialogContent>
     </Dialog>
@@ -108,7 +108,11 @@ const AddContentObjectContent = ({
   const [fileExtension, setFileExtension] = useState<string | undefined>();
   const [values, setValues] = useState<MapStringString>(() => allValuesEmpty());
 
-  const changeType = (type: ContentObjectType) => {
+  const changeType = (value: string) => {
+    if (value !== 'STRING' && value !== 'FILE') {
+      return;
+    }
+    const type: ContentObjectType = value;
     if (type === 'FILE') {
       setValues({});
     } else {
