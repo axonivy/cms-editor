@@ -173,7 +173,8 @@ test('keyboard support', async ({ browserName }) => {
   await expect(add.locator).toBeVisible();
   await expect(add.name.locator).toHaveValue('NewContentObject');
   await add.namespace.locator.fill('/A');
-  await keyboard.press('Tab');
+  await add.namespace.locator.press('Escape');
+
   await keyboard.press('Tab');
   await keyboard.press('Tab');
   await keyboard.press(browserName === 'webkit' ? 'Meta+Enter' : 'Control+Enter');
