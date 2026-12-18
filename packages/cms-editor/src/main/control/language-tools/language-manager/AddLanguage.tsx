@@ -31,7 +31,7 @@ export const AddLanguage = ({ languages, addLanguage }: AddLanguageProps) => {
   const triggerRef = useRef<HTMLButtonElement>(null);
   useHotkeys(shortcut.hotkey, () => onOpenChange(true), { scopes: LANGUAGE_MANAGER_DIALOG_HOTKEY_IDS, keyup: true, enabled: !open });
   return (
-    <Dialog open={open} modal={false} onOpenChange={open => onOpenChange(open)}>
+    <Dialog open={open} onOpenChange={open => onOpenChange(open)}>
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>

@@ -45,7 +45,7 @@ type TranslationWizardProps = {
 
 export const TranslationWizardReview = ({ disabledWithReason, closeTranslationWizard, translationRequest }: TranslationWizardProps) => {
   return (
-    <Dialog modal={false}>
+    <Dialog>
       {disabledWithReason.disabled && disabledWithReason.reason ? (
         <TooltipProvider>
           <Tooltip>
