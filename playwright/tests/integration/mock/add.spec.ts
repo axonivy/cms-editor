@@ -176,7 +176,7 @@ test('keyboard support', async () => {
   await keyboard.press('Tab');
   await keyboard.press('Tab');
   await keyboard.press('Tab');
-  await keyboard.press(process.platform === 'darwin' ? 'Meta+Enter' : 'Control+Enter');
+  await keyboard.press(process.platform === 'darwin' ? 'Meta+Enter' : 'ControlOrMeta+Enter');
   await expect(add.name.locator).toHaveValue('');
   await add.name.locator.fill('TestContentObject');
   await keyboard.press('Enter');
