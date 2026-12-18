@@ -14,7 +14,7 @@ export class TranslationWizard {
   readonly translationWizardReview: TranslationWizardReview;
 
   constructor(page: Page, parent: Locator) {
-    this.locator = page.getByRole('dialog');
+    this.locator = page.getByRole('dialog', { name: 'Translation Wizard' });
     this.trigger = parent.getByRole('menuitem', { name: 'Translation Wizard' });
     this.selectedContentObjects = new Collapsible(page, this.locator);
     this.sourceLanguage = new Select(page, this.locator, { name: 'Source Language' });

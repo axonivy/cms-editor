@@ -70,14 +70,14 @@ test.describe('delete value', () => {
 
     await expect(englishValue.delete).toBeEnabled();
     await englishValue.delete.hover();
-    await expect(editor.page.getByRole('tooltip')).toHaveText('Delete value');
+    await expect(editor.page.locator('.ui-tooltip-content')).toHaveText('Delete value');
     await expect(englishValue.textbox.locator).toHaveValue('Case');
     await englishValue.textbox.expectToHaveNoPlaceholder();
     await expect(row.column(1).value(0)).toHaveText('Case');
 
     await expect(germanValue.delete).toBeEnabled();
     await germanValue.delete.hover();
-    await expect(editor.page.getByRole('tooltip')).toHaveText('Delete value');
+    await expect(editor.page.locator('.ui-tooltip-content')).toHaveText('Delete value');
     await expect(germanValue.textbox.locator).toHaveValue('Fall');
     await germanValue.textbox.expectToHaveNoPlaceholder();
 
@@ -90,7 +90,7 @@ test.describe('delete value', () => {
 
     await expect(germanValue.delete).toBeDisabled();
     await germanValue.delete.hover();
-    await expect(editor.page.getByRole('tooltip')).toHaveText('The last value cannot be deleted');
+    await expect(editor.page.locator('.ui-tooltip-content')).toHaveText('The last value cannot be deleted');
     await expect(germanValue.textbox.locator).toHaveValue('Fall');
     await germanValue.textbox.expectToHaveNoPlaceholder();
   });
@@ -197,12 +197,12 @@ test('deleteValueButtonState', async () => {
   await expect(englishValue.delete).toBeVisible();
   await expect(englishValue.delete).toBeEnabled();
   await englishValue.delete.hover();
-  await expect(editor.page.getByRole('tooltip')).toHaveText('Delete value');
+  await expect(editor.page.locator('.ui-tooltip-content')).toHaveText('Delete value');
 
   await expect(germanValue.delete).toBeVisible();
   await expect(germanValue.delete).toBeEnabled();
   await germanValue.delete.hover();
-  await expect(editor.page.getByRole('tooltip')).toHaveText('Delete value');
+  await expect(editor.page.locator('.ui-tooltip-content')).toHaveText('Delete value');
 
   await englishValue.delete.click();
   await expect(englishValue.delete).toBeHidden();
@@ -210,5 +210,5 @@ test('deleteValueButtonState', async () => {
   await expect(germanValue.delete).toBeVisible();
   await expect(germanValue.delete).toBeDisabled();
   await germanValue.delete.hover();
-  await expect(editor.page.getByRole('tooltip')).toHaveText('The last value cannot be deleted');
+  await expect(editor.page.locator('.ui-tooltip-content')).toHaveText('The last value cannot be deleted');
 });

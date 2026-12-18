@@ -13,10 +13,10 @@ export class AddLanguage {
 
   constructor(page: Page, parent: Locator) {
     this.locator = page.getByRole('dialog', { name: 'Language Browser' });
-    this.trigger = parent.getByRole('button', { name: 'Add Language' });
+    this.trigger = parent.getByRole('button', { name: /^Add Language \(/ });
     this.search = new Textbox(this.locator);
     this.languages = new Table(this.locator);
     this.info = new Collapsible(page, this.locator);
-    this.add = this.locator.getByRole('button', { name: 'Add Language' });
+    this.add = this.locator.getByRole('button', { name: 'Add Language', exact: true });
   }
 }

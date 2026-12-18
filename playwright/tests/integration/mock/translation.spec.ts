@@ -104,8 +104,10 @@ test.describe('selected content objects', () => {
 
     await languageTools.translationWizard.targetLanguages.language('German').checkbox.check();
     await expect(languageTools.translationWizard.translationWizardReview.trigger).toBeDisabled();
-    await languageTools.translationWizard.translationWizardReview.trigger.hover();
-    await expect(editor.page.getByRole('tooltip')).toHaveText('No translatable Content Objects selected.');
+    await languageTools.translationWizard.translationWizardReview.trigger.locator('..').hover();
+    await expect(
+      editor.page.locator('.ui-tooltip-content').filter({ hasText: 'No translatable Content Objects selected.' })
+    ).toBeVisible();
   });
 });
 
@@ -228,8 +230,8 @@ test.describe('target languages', () => {
     await languageTools.trigger.click();
     await languageTools.translationWizard.trigger.click();
     await expect(languageTools.translationWizard.translationWizardReview.trigger).toBeDisabled();
-    await languageTools.translationWizard.translationWizardReview.trigger.hover();
-    await expect(page.getByRole('tooltip')).toHaveText('Select at least one target language.');
+    await languageTools.translationWizard.translationWizardReview.trigger.locator('..').hover();
+    await expect(page.locator('.ui-tooltip-content').filter({ hasText: 'Select at least one target language.' })).toBeVisible();
 
     await languageTools.translationWizard.targetLanguages.language('German').checkbox.check();
     await expect(languageTools.translationWizard.translationWizardReview.trigger).toBeEnabled();
@@ -389,7 +391,7 @@ test.describe('translation review', () => {
     });
   });
 
-  test('strike-through for non-selected translation values', async ({ page }) => {
+  test('strike-through for non-selected translation values', async () => {
     const languageTools = editor.main.control.languageTools;
 
     await editor.main.control.add.addString('AnObjectWithNoOriginalValue', '/Dialogs/agileBPM/define_WF', { English: 'No Original Value' });
@@ -399,9 +401,9 @@ test.describe('translation review', () => {
     await languageTools.languageManager.checkboxOfRow(2).check();
     await languageTools.languageManager.save.trigger.click();
     await editor.main.table.row(0).locator.click();
-    page.keyboard.down('Control');
-    await editor.main.table.row(2).locator.click();
-    page.keyboard.up('Control');
+    await editor.main.table.row(2).locator.click({ modifiers: [process.platform === 'darwin' ? 'Meta' : 'Control'] });
+    await editor.main.table.row(0).expectToBeSelected();
+    await editor.main.table.row(2).expectToBeSelected();
     await languageTools.trigger.click();
     await languageTools.translationWizard.trigger.click();
     await languageTools.translationWizard.targetLanguages.selectDeselectAll.click();
@@ -432,5 +434,7 @@ test('translation service enabled', async ({ page }) => {
   await languageTools.trigger.click();
   await expect(languageTools.translationWizard.trigger).toBeDisabled();
   await languageTools.translationWizard.trigger.locator('..').hover();
-  await expect(page.getByRole('tooltip')).toHaveText('The Translation Service is not configured on the Axon Ivy Engine.');
+  await expect(
+    page.locator('.ui-tooltip-content').filter({ hasText: 'The Translation Service is not configured on the Axon Ivy Engine.' })
+  ).toBeVisible();
 });
